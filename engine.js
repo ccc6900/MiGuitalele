@@ -30,8 +30,30 @@ function fingering(f,barres=true) {
  }
  return groups;
 }
+// Familiar guitar shapes in string order 6 to 1; open strings become the
+// base fret when shifted. A truncated shape may omit only outer strings.
+const preferredShapes=[
+ {name:'Re menor',f:[-1,-1,0,2,3,1]},
+ {name:'Mi mayor',f:[0,2,2,1,0,0]},
+ {name:'Sol mayor',f:[3,2,0,0,0,3]},
+ {name:'Sol mayor',f:[3,2,0,0,3,3]},
+ {name:'Do mayor',f:[-1,3,2,0,1,0]}
+];
+function identifyShape(f){
+ let best=null;
+ for(const t of preferredShapes){
+   const active=f.map((x,i)=>x>=0?i:-1).filter(i=>i>=0);
+   if(active.length<3||active.some(i=>t.f[i]<0))continue;
+   const shift=f[active[0]]-t.f[active[0]];
+   if(shift<0||!active.every(i=>f[i]===t.f[i]+shift))continue;
+   const full=active.length===t.f.filter(x=>x>=0).length;
+   const strength=(full?28:13)-Math.min(shift,12)*1.3;
+   if(!best||strength>best.strength)best={name:t.name,shift,full,strength};
+ }
+ return best;
+}
 function search(c,opt={}){
- const {maxFingers=3,maxFret=7,maxSpan=3,minStrings=4,barres=true,avoidCrowding=true,rootBass=true,avoidRing=false,preferOpen=true}=opt;
+ const {maxFingers=3,maxFret=7,maxSpan=3,minStrings=4,barres=true,avoidCrowding=true,rootBass=true,avoidRing=false,preferOpen=true,preferShapes=true,preferAllStrings=true}=opt;
  const target=notes(c), needed=new Set(target), allowed=new Set(target.concat(c.bass==null?[]:[c.bass]));
  const choices=tuning.map(n=>[-1,...Array.from({length:maxFret+1},(_,i)=>i).filter(i=>allowed.has(mod(n+i)))]);
  const found=[];
@@ -46,7 +68,10 @@ function search(c,opt={}){
    let crowded=0; for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++) if(groups[i].fret===groups[j].fret)crowded++;
    const open=f.filter(x=>x===0).length, max=Math.max(...f), span=hi?hi-lo:0, bigBar=groups.reduce((s,g)=>s+Math.max(0,g.end-g.start-2),0);
    const score=fingers*12+Math.max(0,lo===99?0:lo-1)*2.8+span*2.7+(6-active.length)*3.2+(avoidCrowding?crowded*6:0)+bigBar*1.6+(active[0]===c.root?0:4)-(preferOpen?open*1.1:0)+max*.35;
-   found.push({f,groups,fingers,active,score,span});return;
+   const shape=identifyShape(f);
+   // Do not reward a familiar shape by changing allowed notes or rejecting other shapes.
+   const adjusted=preferShapes&&shape&&fingers>1?Math.max(19,score-Math.max(0,shape.strength)):score;
+   found.push({f,groups,fingers,active,score:adjusted,span,shape});return;
   }
   for(const x of choices[f.length]){
     if(x>=0&&ended)continue;
@@ -56,9 +81,10 @@ function search(c,opt={}){
   }
  }
  rec([]);
- return found.sort((a,b)=>a.score-b.score||b.active.length-a.active.length||a.f.join(',').localeCompare(b.f.join(',')));
+ return found.sort((a,b)=>(preferAllStrings?Number(b.active.length===6)-Number(a.active.length===6):0)||a.score-b.score||b.active.length-a.active.length||a.f.join(',').localeCompare(b.f.join(',')));
 }
 function parseSong(s){return s.replace(/\s+(mayor|menor)\b/gi,(_,q)=>q.toLowerCase()==='menor'?'m':'').split(/[\s,;|–—]+/).filter(Boolean).map(t=>({token:t,chord:parse(t)}))}
-const api={tuning,names,types,mod,parse,label,transpose,notes,fingering,search,parseSong};
+const api={tuning,names,types,mod,parse,label,transpose,notes,fingering,search,parseSong,identifyShape};
 if(typeof module!=='undefined')module.exports=api;else global.MG=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
+
