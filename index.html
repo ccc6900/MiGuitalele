@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#183c35"><title>MiGuitalele</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><div class="logo" aria-hidden="true">♫</div><div><h1>MiGuitalele</h1><p>Acordes a tu medida</p></div></div><div class="tuning"><span>AFINACIÓN</span><strong>La · Re · Sol · Do · Mi · La</strong></div></header>
+<main>
+<nav aria-label="Secciones"><button class="tab selected" data-tab="single">Buscar acordes</button><button class="tab" data-tab="song">Canciones</button><button class="tab" data-tab="fav">Favoritos <span id="favoriteCount"></span></button></nav>
+<div class="layout">
+<aside class="panel prefs">
+<h2>Tu forma de tocar</h2><button id="togglePrefs" class="prefs-toggle" type="button" aria-expanded="false">Mostrar ajustes</button><p class="muted">Ajusta la búsqueda a tu mano.</p>
+<label for="mode">Conversión</label><select id="mode"><option value="shape">Mantener forma de guitarra (+5)</option><option value="key">Mantener tonalidad original</option></select>
+<p class="hint" id="modeHint"></p>
+<label for="maxFingers">Máximo de dedos</label><select id="maxFingers"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+<label for="minStrings">Cuerdas que deben sonar</label><select id="minStrings"><option value="3">3 o más (acordes pequeños)</option><option value="4" selected>4 o más</option><option value="5">5 o más</option><option value="6">Las 6</option></select>
+<label for="maxFret">Hasta el traste</label><select id="maxFret"><option>4</option><option selected>7</option><option>10</option><option>12</option></select>
+<label for="maxSpan">Separación máxima entre trastes pisados</label><select id="maxSpan"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+<div class="checks"><label><input id="barres" type="checkbox" checked> Permitir cejillas parciales o completas</label><label><input id="avoidCrowding" type="checkbox" checked> Evitar dedos juntos</label><label><input id="avoidRing" type="checkbox"> Evitar dedo anular (3)</label><label><input id="preferOpen" type="checkbox" checked> Preferir cuerdas al aire</label><label><input id="rootBass" type="checkbox" checked> Exigir fundamental en el bajo</label></div>
+<button class="subtle" id="reset">Restablecer preferencias</button>
+</aside>
+<section class="content">
+<div id="single" class="view">
+<div class="panel search"><h2>¿Qué acorde quieres tocar?</h2><form id="chordForm"><div class="formrow"><div><label for="root">Nota</label><select id="root"></select></div><div><label for="quality">Tipo de acorde</label><select id="quality"></select></div><button class="primary" type="submit">Buscar posiciones</button></div></form><p class="hint">Elige el acorde de guitarra española. Te mostramos las notas reales que sonarán en el guitalele.</p></div>
+<div id="singleResults" aria-live="polite"></div>
+</div>
+<div id="song" class="view" hidden><div class="panel search"><h2>Convierte una canción</h2><label for="songInput">Sucesión de acordes (Do, Rem, G7, Am…)</label><textarea id="songInput" rows="4" placeholder="La Re Mi La"></textarea><div class="formrow song-actions"><button class="primary" id="convert">Convertir canción</button><button id="sample" class="subtle">Probar ejemplo</button></div><p class="hint">Puedes separar los acordes con espacios, comas o barras verticales. Se aceptan nombres en español y cifrado americano; también inversiones como C/E.</p></div><div id="songResults" aria-live="polite"></div></div>
+<div id="fav" class="view" hidden><div class="sectionheading"><h2>Mis posiciones favoritas</h2><p class="muted">Se guardan en este navegador. La nota indicada es la que suena realmente.</p></div><div id="favorites"></div></div>
+</section>
+</div>
+</main><footer>MiGuitalele · Motor de cálculo para seis cuerdas · Cejillas y digitación orientativas</footer>
+<script src="engine.js"></script><script src="app.js"></script>
+</body></html>
