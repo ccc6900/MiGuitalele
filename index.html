@@ -14,7 +14,7 @@
 <label for="minStrings">Cuerdas que deben sonar</label><select id="minStrings"><option value="3">3 o más (acordes pequeños)</option><option value="4" selected>4 o más</option><option value="5">5 o más</option><option value="6">Las 6</option></select>
 <label for="maxFret">Hasta el traste</label><select id="maxFret"><option>4</option><option selected>7</option><option>10</option><option>12</option></select>
 <label for="maxSpan">Separación máxima entre trastes pisados</label><select id="maxSpan"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
-<div class="checks"><label><input id="barres" type="checkbox" checked> Permitir cejillas parciales o completas</label><label><input id="avoidCrowding" type="checkbox" checked> Evitar dedos juntos</label><label><input id="avoidRing" type="checkbox"> Evitar dedo anular (3)</label><label><input id="preferOpen" type="checkbox" checked> Preferir cuerdas al aire</label><label><input id="rootBass" type="checkbox" checked> Exigir fundamental en el bajo</label></div>
+<div class="checks"><label><input id="preferAllStrings" type="checkbox" checked> Priorizar rasguear las 6 cuerdas (sin X)</label><label><input id="preferShapes" type="checkbox" checked> Priorizar formas Re menor, Mi mayor, Sol mayor y Do mayor</label><label><input id="barres" type="checkbox" checked> Permitir cejillas parciales o completas</label><label><input id="avoidCrowding" type="checkbox" checked> Evitar dedos juntos</label><label><input id="avoidRing" type="checkbox"> Evitar dedo anular (3)</label><label><input id="preferOpen" type="checkbox" checked> Preferir cuerdas al aire</label><label><input id="rootBass" type="checkbox" checked> Exigir fundamental en el bajo</label></div>
 <button class="subtle" id="reset">Restablecer preferencias</button>
 </aside>
 <section class="content">
@@ -27,5 +27,6 @@
 </section>
 </div>
 </main><footer>MiGuitalele · Motor de cálculo para seis cuerdas · Cejillas y digitación orientativas</footer>
-<script src="engine.js"></script><script src="app.js"></script>
+<script src="engine.js?v=2"></script><script src="app.js?v=2"></script>
 </body></html>
+
