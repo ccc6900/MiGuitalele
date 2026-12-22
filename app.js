@@ -11,7 +11,8 @@ function target(c){return E.transpose(c,$('mode').value==='shape'?5:0)}
 function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function makeButton(txt,fn,cls){let b=el('button',cls,txt);b.type='button';b.onclick=fn;return b}
 const qualities={'':'Mayor',m:'Menor','7':'Séptima dominante',m7:'Menor séptima',maj7:'Mayor séptima',mMaj7:'Menor con séptima mayor',sus2:'Suspendido 2',sus4:'Suspendido 4','6':'Sexta',m6:'Menor sexta',dim:'Disminuido',dim7:'Disminuido séptima',aug:'Aumentado',m7b5:'Semidisminuido',add9:'Mayor add9',madd9:'Menor add9','9':'Novena',m9:'Menor novena','5':'Quinta (power chord)'};
-for(const [i,n] of E.names.entries())$('root').add(new Option(n,i));for(const [k,v] of Object.entries(qualities))$('quality').add(new Option(v,k));
+for(const [i,n] of E.names.entries())$('root').add(new Option(n,i));for(const k of ['', 'm', '7', 'm7', 'maj7', 'mMaj7', '6', 'm6', 'sus2', 'sus4', 'dim', 'dim7', 'aug', 'm7b5', 'add9', 'madd9', '9', 'm9', '5'])$('quality').add(new Option(qualities[k],k));
+$('quality').value='';
 $('root').value='9';
 function diagram(pos){
  const canvas=el('canvas','diagram');canvas.width=416;canvas.height=370;canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Cuerdas 6 a 1: '+pos.f.map(x=>x<0?'no tocar':x===0?'al aire':'traste '+x).join(', ')+'. '+pos.groups.map(g=>'Dedo '+g.finger+', traste '+g.fret+', cuerda '+(6-g.start)+(g.end>g.start?' a '+(6-g.end):'')).join('; '));
