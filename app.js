@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id), E=MG;
-const prefs=['mode','maxFingers','minStrings','maxFret','maxSpan','barres','avoidCrowding','avoidRing','preferOpen','rootBass'];
+const prefs=['mode','maxFingers','minStrings','maxFret','maxSpan','barres','avoidCrowding','avoidRing','preferOpen','rootBass','preferAllStrings','preferShapes'];
 const defaults=Object.fromEntries(prefs.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]));
 function read(key,fallback){try{return JSON.parse(localStorage.getItem('miguitalele:'+key))??fallback}catch{return fallback}}
 function write(key,value){try{localStorage.setItem('miguitalele:'+key,JSON.stringify(value))}catch{}}
@@ -31,6 +31,9 @@ function play(p){try{audio??=new (window.AudioContext||window.webkitAudioContext
 function card(c,p,best=false){
  const a=el('article','chord'+(best?' best':'')),head=el('div','chord-top');head.append(el('h3','',p.fingers+' dedo'+(p.fingers!==1?'s':'')));const star=makeButton('☆',()=>favorite(c,p),'star');star.chord=c;star.pos=p;star.setAttribute('aria-label','Favorito para '+E.label(c));head.append(star);a.append(head);
  if(best)a.append(el('span','tag','Recomendada'));
+ if(p.active.length===6)a.append(el('div','details','✓ Rasguea las seis cuerdas'));
+ const shape=p.shape??E.identifyShape(p.f);
+ if(shape)a.append(el('div','details','Forma de '+shape.name+(shape.shift?' +'+shape.shift+' trastes':'')+(shape.full?'':' (parcial)')));
  a.append(diagram(p),el('div','fretcode',p.f.map(x=>x<0?'×':x).join(' ')),el('div','notes',p.active.map(n=>E.names[n]).join(' · ')));
  let bars=p.groups.filter(g=>g.end>g.start);
  a.append(el('div','details',p.active.length+' cuerdas · '+(bars.length?bars.map(b=>'cejilla '+(b.end-b.start+1)+' cuerdas').join(' + '):'sin cejilla')));
@@ -50,3 +53,4 @@ for(const k of prefs)$(k).onchange=prefsChange;
 $('reset').onclick=()=>{for(const k of prefs){if($(k).type==='checkbox')$(k).checked=defaults[k];else $(k).value=defaults[k]}prefsChange()};
 $('togglePrefs').onclick=()=>{const p=document.querySelector('.prefs'),open=p.classList.toggle('expanded');$('togglePrefs').textContent=open?'Ocultar ajustes':'Mostrar ajustes';$('togglePrefs').setAttribute('aria-expanded',String(open))};
 prefsChange();refreshStars();
+
